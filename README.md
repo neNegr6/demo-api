@@ -10,6 +10,7 @@
 | `GET /api/projects/{id}` | Проект по номеру |
 | `GET /api/projects/{id}/stats` | Статистика по задачам проекта |
 | `POST /api/projects` | Создать проект |
+| `PUT /api/projects/{id}` | Переименовать проект |
 | `DELETE /api/projects/{id}` | Удалить проект вместе с задачами |
 | `GET /api/tasks` | Список задач |
 | `GET /api/tasks/{id}` | Задача по номеру |
