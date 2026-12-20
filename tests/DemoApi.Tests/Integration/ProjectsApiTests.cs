@@ -47,6 +47,49 @@ public class ProjectsApiTests(WebApplicationFactory<Program> factory)
     }
 
     [Fact]
+    public async Task Rename_ChangesName()
+    {
+        var project = await _client.CreateProjectAsync();
+        var name = TestApi.Unique("renamed");
+
+        var response = await _client.PutAsJsonAsync($"/api/projects/{project.Id}", new { name });
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        // Читаем проект заново: новое имя должно сохраниться, остальные поля не меняются
+        var saved = await _client.GetFromJsonAsync<Project>($"/api/projects/{project.Id}", TestApi.Json);
+        Assert.Equal(project with { Name = name }, saved);
+    }
+
+    [Fact]
+    public async Task Rename_NameTaken_ReturnsConflict()
+    {
+        var first = await _client.CreateProjectAsync();
+        var second = await _client.CreateProjectAsync();
+
+        var response = await _client.PutAsJsonAsync($"/api/projects/{second.Id}", new { name = first.Name });
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Rename_EmptyName_ReturnsBadRequest()
+    {
+        var project = await _client.CreateProjectAsync();
+
+        var response = await _client.PutAsJsonAsync($"/api/projects/{project.Id}", new { name = "" });
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Rename_Unknown_ReturnsNotFound()
+    {
+        var response = await _client.PutAsJsonAsync($"/api/projects/{int.MaxValue}", new { name = TestApi.Unique("renamed") });
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
     public async Task GetStats_CountsTasksByStatusAndOverdue()
     {
         var project = await _client.CreateProjectAsync();

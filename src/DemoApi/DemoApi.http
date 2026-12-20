@@ -15,6 +15,12 @@ GET {{host}}/api/projects
 GET {{host}}/api/projects/1/stats
 
 ###
+PUT {{host}}/api/projects/2
+Content-Type: application/json
+
+{ "name": "Дом и быт" }
+
+###
 POST {{host}}/api/tasks
 Content-Type: application/json
 
