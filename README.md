@@ -1,4 +1,4 @@
-# DemoApi
+# Сервис задач
 
 Сервис задач: REST API на ASP.NET Core 10 для проектов и задач внутри них. Задача проходит статусы `Todo`, `InProgress`, `Done`. Данные хранятся в PostgreSQL.
 
