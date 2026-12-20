@@ -30,6 +30,17 @@ Copy-Item .env.example .env
 docker compose up -d --build --wait
 ```
 
+Проверьте, что всё поднялось:
+
+```powershell
+docker compose ps
+curl.exe http://localhost:8080/health/ready
+```
+
+В первой команде у `api` и `db` должно быть состояние `healthy`, у `adminer` только `Up`. Вторая должна ответить `Healthy`. Если ответ `Unhealthy`, сервис работает, но база недоступна: посмотрите `docker compose logs db`.
+
+Адреса:
+
 - API: <http://localhost:8080/api/projects>
 - Adminer, просмотр базы: <http://localhost:8083>, сервер `db`, база и пользователь `demo`, пароль из `.env`
 
