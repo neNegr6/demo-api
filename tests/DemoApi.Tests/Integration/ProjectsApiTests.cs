@@ -72,6 +72,16 @@ public class ProjectsApiTests(WebApplicationFactory<Program> factory)
     }
 
     [Fact]
+    public async Task Rename_SameName_ReturnsOk()
+    {
+        var project = await _client.CreateProjectAsync();
+
+        var response = await _client.PutAsJsonAsync($"/api/projects/{project.Id}", new { name = project.Name });
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [Fact]
     public async Task Rename_EmptyName_ReturnsBadRequest()
     {
         var project = await _client.CreateProjectAsync();

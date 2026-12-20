@@ -84,7 +84,14 @@ public sealed class ProjectsController(ProjectService projects) : ControllerBase
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<ActionResult<Project>> Rename(int id, RenameProjectRequest request, CancellationToken ct)
     {
-        if (await projects.NameExistsAsync(request.Name, ct))
+        var current = await projects.GetAsync(id, ct);
+        if (current is null)
+        {
+            return NotFound();
+        }
+
+        // Своё текущее имя — не конфликт: повторный PUT с теми же данными отвечает 200
+        if (request.Name != current.Name && await projects.NameExistsAsync(request.Name, ct))
         {
             return Problem($"Проект «{request.Name}» уже существует", statusCode: StatusCodes.Status409Conflict);
         }
